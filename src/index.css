@@ -1,0 +1,85 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; overflow: hidden; background: #050818; }
+canvas { display: block; touch-action: none; }
+
+.hud {
+  position: fixed; right: 20px; bottom: 20px;
+  display: flex; gap: 10px;
+}
+.hud button {
+  min-width: 46px; height: 46px; padding: 0 16px;
+  border: 1px solid rgba(255, 214, 140, 0.35); border-radius: 23px;
+  background: rgba(12, 16, 44, 0.65); color: #ffe6b8;
+  font: 500 17px system-ui, sans-serif; cursor: pointer;
+  backdrop-filter: blur(8px); transition: background 0.2s, opacity 0.2s;
+}
+.hud button:hover:enabled { background: rgba(60, 40, 110, 0.85); }
+.hud button:focus-visible { outline: 2px solid #ffd36b; outline-offset: 2px; }
+.hud button:disabled { opacity: 0.4; cursor: default; }
+
+.hud { left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); flex-wrap: wrap; justify-content: center; animation: appear 1s both; }
+.hud button, .story button { box-shadow: 0 0 18px rgba(255, 196, 92, 0.16); }
+.story { position: fixed; inset: 0; color: #fff3d6; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; }
+.greeting { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8vh 20px 12vh; }
+.greeting h1 { font-weight: 500; font-size: clamp(42px, 8vw, 96px); line-height: 1; text-transform: uppercase; letter-spacing: 0.06em; text-shadow: 0 0 32px rgba(255, 190, 80, 0.55); animation: appear 2s both; }
+.greeting p { margin: 16px 0 auto; max-width: 34ch; font-style: italic; font-size: clamp(19px, 2.4vw, 28px); text-shadow: 0 2px 12px #050818; animation: appear 2s 1.2s both; }
+.story button { position: absolute; border: 1px solid rgba(255, 214, 140, 0.4); border-radius: 30px; background: rgba(12, 16, 44, 0.55); backdrop-filter: blur(10px); color: inherit; font: 500 18px 'Cormorant Garamond', Georgia, serif; padding: 10px 24px; cursor: pointer; }
+.story .greeting button { position: static; font-size: 23px; animation: appear 1.2s 3.2s both; }
+.story .skip { right: 20px; bottom: 20px; }
+.story button:focus-visible { outline: 2px solid #ffd36b; outline-offset: 3px; }
+@keyframes appear { from { opacity: 0; filter: blur(8px); } }
+@media (prefers-reduced-motion: reduce) { .greeting *, .hud { animation-duration: 0.01s !important; } }
+
+.story { pointer-events: none; }
+.story button { pointer-events: auto; position: static; }
+.story.start { background: #01020a; }
+.story .begin { margin-top: 45vh; font-size: 24px; }
+.story h1 { margin-top: 9vh; font-weight: 500; font-size: clamp(40px, 8vw, 92px); color: #ffdf9a; text-shadow: 0 0 30px rgba(255, 190, 80, 0.6); animation: appear 2s both; }
+.words { position: absolute; left: 0; right: 0; bottom: 78px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 16px; }
+.words p { flex-basis: 100%; font-style: italic; font-size: clamp(18px, 2.4vw, 27px); text-shadow: 0 2px 12px #000, 0 0 4px #000; animation: appear 1.5s both; }
+.story .skip { position: absolute; right: 16px; bottom: 16px; }
+.sound { position: fixed; top: 12px; right: 12px; display: flex; gap: 6px; }
+.sound button { background: rgba(12, 16, 44, 0.55); color: #ffe6b8; border: 1px solid rgba(255, 214, 140, 0.35); border-radius: 16px; padding: 6px 12px; cursor: pointer; }
+.sound button[aria-pressed='false'] { opacity: 0.45; }
+
+.words p { letter-spacing: 0.02em; line-height: 1.4; text-wrap: balance; animation: appear 1.8s 0.5s both; }
+
+.sound { flex-wrap: wrap; justify-content: flex-end; align-items: center; max-width: calc(100% - 24px); color: #ffe6b8; font: 13px system-ui, sans-serif; }
+.sound button[aria-pressed='false'] { opacity: 1; }
+.sound label { display: flex; align-items: center; gap: 4px; }
+.sound input { width: 70px; accent-color: #ffc45c; }
+
+/* phones: safe areas, no page scroll, 48px touch targets */
+:root { --top: env(safe-area-inset-top, 0px); --bottom: env(safe-area-inset-bottom, 0px); }
+html, body { overscroll-behavior: none; touch-action: none; position: fixed; inset: 0; }
+#root { height: 100dvh; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.hud button, .story button, .sound button, .sound label { min-height: 48px; }
+.hud { bottom: calc(12px + var(--bottom)); }
+.sound { top: calc(8px + var(--top)); right: 8px; }
+.sound input { height: 48px; width: 90px; }
+.words { bottom: calc(76px + var(--bottom)); }
+.story .skip { bottom: calc(12px + var(--bottom)); }
+.story h1 { padding: 0 12px; margin-top: calc(72px + var(--top)); }
+.notice { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; padding: 24px; text-align: center; background: #050818; color: #ffe6b8; font: 18px system-ui, sans-serif; }
+.notice button { min-height: 48px; padding: 0 24px; }
+@media (max-width: 600px) {
+  .hud { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: calc(100% - 24px); }
+  .hud button { grid-column: span 2; padding: 0 6px; font-size: 15px; }
+  .hud button:nth-child(-n+3) { grid-column: span 2; }
+  .hud button:nth-child(n+4) { grid-column: span 3; }
+  .story h1 { font-size: 15vw; }
+  .story.celebrate .words button { flex: 1 1 40%; }
+  .story.celebrate .words button:first-of-type { flex-basis: 100%; }
+  .story.celebrate .words { bottom: calc(12px + var(--bottom)); }
+}
+@media (max-height: 500px) {
+  .story h1 { margin-top: calc(56px + var(--top)); font-size: 34px; }
+  .story .begin { margin-top: 40vh; }
+  .words { bottom: calc(8px + var(--bottom)); padding: 0 130px; }
+  .words p { font-size: 16px; }
+  .story .skip { right: max(8px, env(safe-area-inset-right)); }
+  .hud button { min-width: 48px; }
+}
+
+.note { width: max-content; max-width: min(240px, 70vw); padding: 10px 16px; border: 1px solid rgba(255, 214, 140, 0.45); border-radius: 18px; background: rgba(12, 16, 44, 0.82); color: #fff3d6; text-align: center; font: italic 19px/1.35 'Cormorant Garamond', Georgia, serif; animation: appear 0.8s both; }

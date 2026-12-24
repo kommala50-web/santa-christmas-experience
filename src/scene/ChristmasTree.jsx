@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { Sparkles } from '@react-three/drei'
 import useHover from './useHover.js'
+import quality from '../quality.js'
 
 function seeded(seed) {
   return () => (seed = (seed * 16807) % 2147483647) / 2147483647
@@ -14,13 +15,13 @@ const radiusAt = (y) => 2.4 * (1 - (y - 0.9) / 4.9) + 0.25
 function makeSprig() {
   const up = new THREE.Vector3(0, 1, 0)
   const parts = []
-  for (let i = 0; i < 36; i++) {
+  for (let i = 0; i < quality.needles; i++) {
     const angle = i * 2.4
     const dir = new THREE.Vector3(Math.cos(angle), Math.sin(angle), 0.8).normalize()
     const needle = new THREE.ConeGeometry(0.018, 0.24, 3, 1, true)
     needle.translate(0, 0.12, 0)
     needle.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, dir))
-    needle.translate(0, 0, i / 36)
+    needle.translate(0, 0, i / quality.needles)
     parts.push(needle)
   }
   return mergeGeometries(parts)

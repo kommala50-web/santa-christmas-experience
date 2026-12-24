@@ -34,11 +34,11 @@ export default function App() {
   return (
     <>
       {lost && <div className="notice">The 3D view was interrupted.<button onClick={() => location.reload()}>Reload</button></div>}
-      <Canvas shadows dpr={[1, dpr]} onCreated={({ gl }) => {
+      <Canvas shadows={quality.shadows} gl={{ antialias: quality.smooth, powerPreference: 'high-performance' }} dpr={Math.min(window.devicePixelRatio, dpr)} onCreated={({ gl }) => {
         gl.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); setLost(true) })
         gl.domElement.addEventListener('webglcontextrestored', () => setLost(false))
       }} camera={{ position: [0, 4.4, 14], fov: 45 }}>
-        <PerformanceMonitor onDecline={() => setDpr(1)} />
+        <PerformanceMonitor onDecline={() => setDpr(quality.smooth ? 1 : 0.85)} />
         <Experience cameraApi={camera} santaApi={santa} flying={flying} setFlying={setFlying} stage={stage} setStage={setStage} run={run} directorApi={director} />
       </Canvas>
       {!exploring && (
